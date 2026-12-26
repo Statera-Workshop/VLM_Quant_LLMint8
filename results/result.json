@@ -1,0 +1,17 @@
+{
+ "name": "quant_llmint8",
+ "group": "QUANT",
+ "stage": "S-fit",
+ "verdict": "pass",
+ "reason": "closer to the unquantised model than plain rounding",
+ "metric": "KL to the unquantised model (lower is better)",
+ "value": 0.0236,
+ "chance": 0.0619,
+ "first10_loss": null,
+ "last10_loss": null,
+ "gpu_h": 0.089,
+ "gpu": "0",
+ "seed": 777,
+ "date": "2026-12-26 15:33",
+ "notes": "LLM.int8() (Dettmers et al. 2022) through bitsandbytes, outlier threshold 6; Qwen/Qwen2.5-VL-3B-Instruct; reference = the same 8-bit kernels without the outlier path (threshold 0); accuracy on 200 questions: unquantised 0.775, reference 0.770, method 0.780; model size 7.51 GB in 16 bit -> 4.07 GB (measured, image encoder and embeddings stay in 16 bit); seed 777"
+}
